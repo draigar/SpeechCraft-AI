@@ -1,0 +1,1 @@
+const fs = require("fs"); module.exports = { write: (f, c) => fs.writeFileSync(f, c) };

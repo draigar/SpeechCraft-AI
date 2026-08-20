@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String              @id @default(uuid())
+  name         String
+  guidePersona String
+  createdAt    DateTime            @default(now())
+  logs         SpeechLog[]
+  challenges   ChallengeProgress[]
+}
+
+model SpeechLog {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  modeType      String
+  modeName      String
+  userInputText String?
+  botOutputText String?
+  timestamp     DateTime @default(now())
+}
+
+model ChallengeProgress {
+  id            String    @id @default(uuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  modeName      String
+  challengeType String
+  status        String
+  attempts      Int       @default(0)
+  completedAt   DateTime?
+}
